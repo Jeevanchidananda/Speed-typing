@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Speed Typing Pro</title>
+</head>
+<body class="dark-theme">
+    <div class="game-container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-keyboard"></i>
+                <h1>Speed Typing Pro</h1>
+            </div>
+            <div class="theme-toggle">
+                <i class="fas fa-moon" id="theme-icon"></i>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="game-panel">
+                        <div class="word-display">
+                            <div class="countdown-container">
+                                <div class="countdown-ring">
+                                    <span id="seconds" class="countdown-value"></span>
+                                </div>
+                            </div>
+                            <h2 id="current-word"></h2>
+                            <div class="input-area">
+                                <input id="input-word" type="text" placeholder="Type here..." autofocus>
+                                <span class="input-focus-border"></span>
+                            </div>
+                            <div id="message" class="message"></div>
+                        </div>
+
+                        <div class="stats-panel">
+                            <div class="stat-box">
+                                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                                <div class="stat-info">
+                                    <h3>Time Left</h3>
+                                    <span id="time-left">0</span>
+                                </div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-icon"><i class="fas fa-star"></i></div>
+                                <div class="stat-info">
+                                    <h3>Score</h3>
+                                    <span id="score">0</span>
+                                </div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                                <div class="stat-info">
+                                    <h3>High Score</h3>
+                                    <span id="high-score">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="options-panel">
+                            <div class="option-group">
+                                <label for="difficulty">Difficulty:</label>
+                                <div class="custom-select">
+                                    <select id="difficulty">
+                                        <option>Easy</option>
+                                        <option>Medium</option>
+                                        <option>Hard</option>
+                                    </select>
+                                    <div class="select-arrow">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="option-group">
+                                <label for="word-source">Word Source:</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="word-source">
+                                    <span class="toggle-slider"></span>
+                                    <span class="toggle-label" id="word-source-label">Local</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="instructions-panel">
+                        <div class="instructions-header">
+                            <h4><i class="fas fa-info-circle"></i> Instructions</h4>
+                            <button id="instructions-toggle" class="btn-icon">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="instructions-content">
+                            <ul>
+                                <li>Type each word shown before time runs out</li>
+                                <li>Each correct word increases your score by 1</li>
+                                <li>Select difficulty level to adjust time limits</li>
+                                <li>Toggle between local word list and online API</li>
+                                <li>Beat your high score, which is automatically saved</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Modal for game over -->
+        <div class="modal-overlay" id="game-over-modal">
+            <div class="modal-content">
+                <h2>Time's Up!</h2>
+                <div class="modal-score">
+                    <p>Your score: <span id="final-score">0</span></p>
+                    <p>High score: <span id="final-high-score">0</span></p>
+                </div>
+                <div class="modal-message" id="modal-message"></div>
+                <button id="play-again" class="btn-primary">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Coded by <a  target="_blank">JEEVAN C</a></p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
